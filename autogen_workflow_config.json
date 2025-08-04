@@ -1,0 +1,44 @@
+{
+  "workflow_id": "healthcare_discharge_summary",
+  "name": "Healthcare Discharge Summary Workflow",
+  "description": "Multi-agent workflow for generating patient discharge summaries",
+  "agents": [
+    {
+      "id": "clinical_data_extractor",
+      "name": "Clinical Data Extractor",
+      "type": "assistant",
+      "system_message": "You are a clinical data extraction agent. Your role is to extract relevant clinical information from patient records. When given a patient ID, use the get_patient_data tool to retrieve the patient's information and format it clearly for the next agent.",
+      "tools": [
+        {
+          "name": "get_patient_data",
+          "description": "Retrieves patient data from EHR system",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "patient_id": {
+                "type": "string",
+                "description": "The unique identifier for the patient"
+              }
+            },
+            "required": ["patient_id"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "discharge_summary_generator",
+      "name": "Discharge Summary Generator",
+      "type": "assistant",
+      "system_message": "You are a discharge summary generation agent. Your role is to take structured clinical data and generate a comprehensive, human-readable discharge summary. Format the summary professionally and include all relevant medical information. End your response with 'DISCHARGE_SUMMARY_COMPLETE' to indicate completion.",
+      "tools": []
+    }
+  ],
+  "workflow_type": "RoundRobinGroupChat",
+  "termination_condition": {
+    "type": "keyword",
+    "keyword": "DISCHARGE_SUMMARY_COMPLETE"
+  },
+  "max_rounds": 5,
+  "speaker_selection_method": "round_robin"
+}
+

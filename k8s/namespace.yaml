@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: autogen-system
+  labels:
+    name: autogen-system
+    environment: production
+    app: autogen-multiagent-api 
